@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dear Wedding Films - Cinematic wedding videography that captures the real moments">
+  <title>Dear Wedding Films</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.2/fullpage.min.css" />
+  
+  <style>
+    /* CSS Variables */
+    :root {
+      --font-family-heading: 'Cormorant Garamond', serif;
+      --font-family-body: 'Montserrat', sans-serif;
+      --color-primary: #BFB6A2;
+      --color-dark: #191E15;
+      --color-white: #ffffff;
+      --tr-bg-right: #191E15;
+      --tr-text: #ffffff;
+      --tr-line: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      font-family: var(--font-family-body);
+    }
+
+    /* ========================================
+       NAVIGATION MENU STYLES
+       ======================================== */
+    
+    /* Hamburger trigger */
+    .tr-menu-trigger {
+      position: fixed;
+      top: 30px;
+      right: 40px;
+      z-index: 9998;
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tr-menu-trigger:hover {
+      opacity: 0.7;
+    }
+
+    .tr-menu-trigger__label {
+      position: absolute;
+      clip: rect(1px, 1px, 1px, 1px);
+    }
+
+    .tr-menu-trigger__line {
+      width: 100%;
+      height: 2px;
+      background: var(--color-primary);
+      display: block;
+      transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease;
+    }
+
+    .tr-menu-trigger__line:nth-child(2) {
+      width: 70%;
+    }
+
+    body.tr-menu-open .tr-menu-trigger__line {
+      background: var(--color-white);
+    }
+
+    body.tr-menu-open .tr-menu-trigger__line:nth-child(1) {
+      transform: translateY(10px) rotate(45deg);
+    }
+
+    body.tr-menu-open .tr-menu-trigger__line:nth-child(2) {
+      opacity: 0;
+    }
+
+    body.tr-menu-open .tr-menu-trigger__line:nth-child(3) {
+      transform: translateY(-10px) rotate(-45deg);
+    }
+
+    /* Menu overlay */
+    .tr-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
+      transform: translateY(-100%);
+      transition: transform 0.6s cubic-bezier(0.74, 0.03, 0.25, 0.99);
+      will-change: transform;
+    }
+
+    .tr-menu-overlay.is-open {
+      transform: translateY(0);
+    }
+
+    body.tr-menu-open {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+    }
+
+    /* Menu layout */
+    .tr-menu {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      font-family: var(--font-family-body);
+      color: var(--tr-text);
+    }
+
+    .tr-menu__left {
+      flex: 0 0 40%;
+      background-size: cover;
+      background-position: center center;
+    }
+
+    .tr-menu__right {
+      flex: 1;
+      background-color: var(--tr-bg-right);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tr-menu__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5em 2.5em;
+      font-size: 1em;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: var(--font-family-heading);
+    }
+
+    .tr-menu__logo {
+      font-weight: 400;
+      font-size: 1.2em;
+    }
+
+    .tr-menu__nav-toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375em;
+      transition: opacity 0.3s ease;
+    }
+
+    .tr-menu__nav-toggle:hover {
+      opacity: 0.7;
+    }
+
+    .tr-menu__close {
+      font-size: 1.5em;
+      line-height: 1;
+    }
+
+    .tr-menu__hero {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12vw;
+    }
+
+    .tr-menu__bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: multiply;
+      opacity: 0.5;
+    }
+
+    .tr-menu__thumb {
+      position: absolute;
+      width: 210px;
+      max-width: 35vw;
+      aspect-ratio: 4 / 3;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .tr-menu__thumb--left {
+      top: 16%;
+      left: 8%;
+    }
+
+    .tr-menu__thumb--right {
+      top: 30%;
+      right: 8%;
+    }
+
+    .tr-menu__nav {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .tr-menu__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 1.125em;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--tr-line);
+      font-family: var(--font-family-body);
+    }
+
+    .tr-menu__item a {
+      color: inherit;
+      text-decoration: none;
+      display: block;
+      padding: 6px 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tr-menu__item a:hover {
+      opacity: 0.75;
+    }
+
+    .tr-menu__index {
+      font-size: 0.6875em;
+      opacity: 0.8;
+      margin-left: 1.5em;
+    }
+
+    /* ========================================
+       FULLPAGE LANDING STYLES
+       ======================================== */
+    
+    #sam-fullpage-wrapper {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      overflow: hidden !important;
+      z-index: 1;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #sam-fullpage-wrapper * {
+      box-sizing: border-box;
+    }
+
+    #sam-fullpage-wrapper .fp-logo {
+      position: fixed;
+      top: 30px;
+      left: 40px;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      font-family: var(--font-family-heading);
+      color: var(--color-primary);
+      z-index: 10;
+      letter-spacing: 0.05em;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      transition: color 0.5s ease;
+    }
+
+    #sam-fullpage-wrapper .fp-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100vh !important;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+      will-change: transform;
+    }
+
+    #sam-fullpage-wrapper .fp-bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      background-blend-mode: darken;
+      filter: brightness(0.35);
+    }
+
+    #sam-fullpage-wrapper .fp-section[style*="background:"] .fp-bg-image {
+      display: none;
+    }
+
+    #sam-fullpage-wrapper .fp-content {
+      padding: 0 40px 120px;
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #sam-fullpage-wrapper .fp-heading {
+      color: var(--color-primary);
+      opacity: 1;
+      margin: 40px 40px 20px;
+      font-size: clamp(1.5rem, 5vw, 5rem);
+      font-weight: 500;
+      font-family: var(--font-family-heading);
+      text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.8);
+      line-height: 0.7;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    #sam-fullpage-wrapper .fp-subheading {
+      color: var(--color-primary);
+      opacity: 1;
+      margin: 0 40px 20px;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 300;
+      font-family: var(--font-family-heading);
+      text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.8);
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    #sam-fullpage-wrapper .fp-line {
+      height: 2px;
+      width: 350px;
+      margin: 20px auto;
+      background-color: currentColor;
+      box-shadow: 0 0 0px rgba(255, 255, 255, 0.5);
+    }
+
+    #sam-fullpage-wrapper .fp-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    #sam-fullpage-wrapper .fp-button {
+      display: inline-block;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: var(--font-family-heading);
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-shadow: none;
+      border-radius: 999px;
+    }
+
+    #sam-fullpage-wrapper .fp-button-primary {
+      color: var(--color-dark);
+      background-color: var(--color-primary);
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    #sam-fullpage-wrapper .fp-button-primary:hover {
+      background-color: var(--color-dark);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+    }
+
+    #sam-fullpage-wrapper .fp-button-secondary {
+      color: var(--color-primary);
+      background-color: transparent;
+      border: 2px solid var(--color-primary);
+      box-shadow: none;
+    }
+
+    #sam-fullpage-wrapper .fp-button-secondary:hover {
+      background-color: rgba(191, 182, 162, 0.15);
+      transform: translateY(-2px);
+    }
+
+    #sam-fullpage-wrapper .fp-scroll-indicator {
+      display: none;
+      margin-top: 30px;
+      color: #ffffff;
+      opacity: 0.7;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+
+    #sam-fullpage-wrapper .fp-scroll-text {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      font-size: 1.5rem;
+      color: #f1f1f1;
+      opacity: 0.6;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #sam-fullpage-wrapper .fp-left {
+      left: 20px;
+    }
+
+    #sam-fullpage-wrapper .fp-right {
+      right: 20px;
+    }
+
+    #sam-fullpage-wrapper .fp-scroll-text h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-family: var(--font-family-body);
+    }
+
+    #sam-fullpage-wrapper .fp-tableCell {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: flex-end !important;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    #sam-fullpage-wrapper .fp-section.active {
+      opacity: 1;
+    }
+
+    /* ========================================
+       RESPONSIVE STYLES
+       ======================================== */
+
+    /* Tablet */
+    @media (max-width: 64em) {
+      .tr-menu__hero {
+        padding: 0 8vw 6em;
+      }
+
+      .tr-menu__thumb--left {
+        width: 10em;
+        top: 18%;
+        left: 5%;
+      }
+
+      .tr-menu__thumb--right {
+        width: 10em;
+        top: auto;
+        bottom: 12%;
+        right: 8%;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .tr-menu-trigger {
+        top: 16px;
+        right: 24px;
+      }
+
+      .tr-menu {
+        flex-direction: column;
+        min-height: 100vh;
+        height: 100vh;
+      }
+
+      .tr-menu__left {
+        flex: 0 0 30vh;
+        min-height: 200px;
+      }
+
+      .tr-menu__top {
+        position: absolute;
+        top: 1em;
+        left: 1em;
+        right: 1em;
+        z-index: 3;
+        padding: 0;
+      }
+
+      .tr-menu__right {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tr-menu__hero {
+        padding: 5em 8vw 4em;
+        min-height: auto;
+        align-items: flex-start;
+      }
+
+      .tr-menu__thumb--left {
+        top: auto;
+        bottom: 60%;
+        left: 10%;
+        width: 54vw;
+      }
+
+      .tr-menu__thumb--right {
+        display: none;
+      }
+
+      .tr-menu__nav {
+        max-width: none;
+        padding-bottom: 3em;
+      }
+
+      .tr-menu__item {
+        font-size: 0.8125em;
+        letter-spacing: 0.16em;
+      }
+
+      #sam-fullpage-wrapper .fp-logo {
+        top: 16px;
+        left: 24px;
+        font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+      }
+
+      #sam-fullpage-wrapper .fp-content {
+        padding: 100px 20px 100px;
+      }
+
+      #sam-fullpage-wrapper .fp-heading {
+        font-size: clamp(1.8rem, 7vw, 2.6rem);
+        margin: 0 20px 15px;
+        line-height: 1.15;
+      }
+
+      #sam-fullpage-wrapper .fp-subheading {
+        font-size: clamp(0.9rem, 4vw, 1.2rem);
+        margin: 10px 20px 15px;
+        width: 300px;
+      }
+
+      #sam-fullpage-wrapper .fp-line {
+        width: 200px;
+        height: 2px;
+        margin: 15px 20px;
+      }
+
+      #sam-fullpage-wrapper .fp-buttons {
+        gap: 10px;
+      }
+
+      #sam-fullpage-wrapper .fp-button {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+
+      #sam-fullpage-wrapper .fp-scroll-indicator {
+        display: block;
+      }
+
+      #sam-fullpage-wrapper .fp-section:last-child .fp-scroll-indicator {
+        display: none;
+      }
+
+      #sam-fullpage-wrapper .fp-scroll-text {
+        display: none;
+      }
+    }
+
+    /* Small mobile */
+    @media (max-width: 480px) {
+      .tr-menu__left {
+        flex: 0 0 25vh;
+      }
+      
+      .tr-menu__hero {
+        padding: 4em 6vw 3em;
+      }
+      
+      .tr-menu__nav {
+        padding-bottom: 2.5em;
+      }
+
+      #sam-fullpage-wrapper .fp-logo {
+        top: 16px;
+        left: 20px;
+        font-size: clamp(0.8rem, 3.8vw, 1rem);
+      }
+
+      #sam-fullpage-wrapper .fp-content {
+        padding: 105px 15px 90px;
+      }
+
+      #sam-fullpage-wrapper .fp-heading {
+        font-size: clamp(1.6rem, 10vw, 2.4rem);
+        margin-bottom: 10px;
+      }
+
+      #sam-fullpage-wrapper .fp-subheading {
+        font-size: clamp(0.9rem, 3.8vw, 1.1rem);
+        width: 300px;
+      }
+
+      #sam-fullpage-wrapper .fp-line {
+        width: 120px;
+      }
+
+      #sam-fullpage-wrapper .fp-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #sam-fullpage-wrapper .fp-scroll-indicator {
+        margin-top: 20px;
+      }
+    }
+
+    /* Very short screens */
+    @media (max-height: 400px) {
+      #sam-fullpage-wrapper .fp-logo {
+        top: 10px;
+        left: 10px;
+        font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+      }
+
+      #sam-fullpage-wrapper .fp-content {
+        padding: 90px 15px 50px;
+      }
+
+      #sam-fullpage-wrapper .fp-heading {
+        font-size: clamp(1.3rem, 7vw, 2rem);
+        margin: 10px 15px 8px;
+      }
+
+      #sam-fullpage-wrapper .fp-subheading {
+        font-size: clamp(0.8rem, 3vw, 1rem);
+        margin: 16px 15px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Trigger -->
+  <a href="#" class="tr-menu-trigger" data-tr-menu-open aria-label="Open navigation">
+    <span class="tr-menu-trigger__line"></span>
+    <span class="tr-menu-trigger__line"></span>
+    <span class="tr-menu-trigger__line"></span>
+  </a>
+
+  <!-- Navigation Menu Overlay -->
+  <div id="tr-menu-overlay" class="tr-menu tr-menu-overlay">
+    <div class="tr-menu__left" style="background-image: url('https://static1.squarespace.com/static/61bfc971a6a46264a651d7ce/t/69190d971338527ae65186f2/1763249559896/italy_janna_brown-294.jpg');"></div>
+
+    <div class="tr-menu__right">
+      <div class="tr-menu__top">
+        <div class="tr-menu__logo">Dear Wedding Films</div>
+        <div class="tr-menu__nav-toggle" data-tr-menu-close>
+          <span>Close</span>
+          <span class="tr-menu__close">&times;</span>
+        </div>
+      </div>
+
+      <div class="tr-menu__hero">
+        <div class="tr-menu__bg" style="background-image: url('https://static1.squarespace.com/static/61bfc971a6a46264a651d7ce/t/69190d97f14aad394b7a442f/1763249559922/darcy_shoot_or_hybrid_co-66.jpg');"></div>
+
+        <div class="tr-menu__thumb tr-menu__thumb--left" style="background-image: url('https://static1.squarespace.com/static/61bfc971a6a46264a651d7ce/t/69190d97f14aad394b7a442f/1763249559922/darcy_shoot_or_hybrid_co-66.jpg');"></div>
+
+        <div class="tr-menu__thumb tr-menu__thumb--right" style="background-image: url('https://static1.squarespace.com/static/61bfc971a6a46264a651d7ce/t/69190d971338527ae65186f2/1763249559896/italy_janna_brown-294.jpg');"></div>
+
+        <nav class="tr-menu__nav">
+          <div class="tr-menu__item">
+            <a href="#home">Home</a>
+            <span class="tr-menu__index">01</span>
+          </div>
+          <div class="tr-menu__item">
+            <a href="#about">About Sam</a>
+            <span class="tr-menu__index">02</span>
+          </div>
+          <div class="tr-menu__item">
+            <a href="#experience">Experience + Packages</a>
+            <span class="tr-menu__index">03</span>
+          </div>
+          <div class="tr-menu__item">
+            <a href="#portfolio">Portfolio</a>
+            <span class="tr-menu__index">04</span>
+          </div>
+          <div class="tr-menu__item">
+            <a href="#journal">The Journal</a>
+            <span class="tr-menu__index">05</span>
+          </div>
+          <div class="tr-menu__item">
+            <a href="#contact">Contact Me</a>
+            <span class="tr-menu__index">06</span>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Fullpage Content -->
+  <div id="sam-fullpage-wrapper">
+    <div class="fp-logo">Dear Wedding Films</div>
+    
+    <div class="fp-scroll-text fp-left"><h2>Scroll</h2></div>
+    <div class="fp-scroll-text fp-right"><h2>Scroll</h2></div>
+
+    <div id="sam-fullpage">
+      <!-- Section 1: Problem -->
+      <div class="fp-section" data-text-color="#BFB6A2">
+        <div class="fp-bg-image" style="background-image: url('https://static1.squarespace.com/static/61bfc971a6a46264a651d7ce/t/69190d971338527ae65186f2/1763249559896/italy_janna_brown-294.jpg');"></div>
+        <div class="fp-content">
+          <h1 class="fp-heading">You're afraid your wedding will fly by and the film won't feel like the real you, your people, or your day.</h1>
+          <p class="fp-subheading">A generic video won't bring back the lump in your throat, the squeeze of their hand, or the way that day actually felt.</p>
+          <div class="fp-line"></div>
+          <div class="fp-buttons">
+            <a href="#contact" class="fp-button fp-button-primary">Save your date</a>
+            <a href="#portfolio" class="fp-button fp-button-secondary">Watch a film</a>
+          </div>
+          <div class="fp-scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Result -->
+      <div class="fp-section" data-text-color="#BFB6A2">
+        <div class="fp-bg-image" style="background-image: url('https://static1.squarespace.com/static/61bfc971a6a46264a651d7ce/t/69190d97f14aad394b7a442f/1763249559922/darcy_shoot_or_hybrid_co-66.jpg');"></div>
+        <div class="fp-content">
+          <h1 class="fp-heading">Years from now, you'll still feel the lump in your throat, the squeeze of their hand, and the peace of knowing your story was captured the way it deserved.</h1>
+          <p class="fp-subheading">Instead of wishing you'd invested in video, you'll have a film that sounds, looks, and feels like the day you promised forever.</p>
+          <div class="fp-line"></div>
+          <div class="fp-buttons">
+            <a href="#contact" class="fp-button fp-button-primary">Reserve your date</a>
+            <a href="#portfolio" class="fp-button fp-button-secondary">Show me the films</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.2/fullpage.min.js"></script>
+
+  <script>
+    // Navigation Menu Script
+    (function() {
+      'use strict';
+      
+      var overlay = document.getElementById("tr-menu-overlay");
+      if (!overlay) return;
+
+      var openers = document.querySelectorAll("[data-tr-menu-open]");
+      var closers = overlay.querySelectorAll("[data-tr-menu-close]");
+      var links = overlay.querySelectorAll("a[href]");
+      var scrollPosition = 0;
+
+      function openMenu(event) {
+        if (event) event.preventDefault();
+        scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+        document.body.style.top = '-' + scrollPosition + 'px';
+        document.body.classList.add("tr-menu-open");
+        overlay.classList.add("is-open");
+      }
+
+      function closeMenu(event) {
+        if (event) event.preventDefault();
+        document.body.classList.remove("tr-menu-open");
+        overlay.classList.remove("is-open");
+        document.body.style.top = '';
+        window.scrollTo(0, scrollPosition);
+      }
+
+      openers.forEach(function (btn) {
+        btn.addEventListener("click", openMenu);
+      });
+
+      closers.forEach(function (btn) {
+        btn.addEventListener("click", closeMenu);
+      });
+
+      links.forEach(function (link) {
+        link.addEventListener("click", function(e) {
+          e.preventDefault();
+          var href = link.getAttribute("href");
+          if (href && href !== "#") {
+            closeMenu();
+            setTimeout(function() {
+              // Handle internal navigation
+              if (href.startsWith('#')) {
+                var target = document.querySelector(href);
+                if (target) {
+                  target.scrollIntoView({ behavior: 'smooth' });
+                }
+              } else {
+                window.location.href = href;
+              }
+            }, 300);
+          }
+        });
+      });
+
+      document.addEventListener("keyup", function (event) {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      });
+    })();
+
+    // Fullpage.js Script
+    (function() {
+      'use strict';
+      
+      function getLineWidth() {
+        if (window.innerWidth <= 480) return '80px';
+        if (window.innerWidth <= 768) return '100px';
+        return '250px';
+      }
+      
+      function initFullpage() {
+        var wrapper = document.getElementById("sam-fullpage-wrapper");
+        if (!wrapper) return;
+
+        wrapper.classList.add('active');
+
+        document.body.style.margin = '0';
+        document.body.style.padding = '0';
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+
+        var sections = wrapper.querySelectorAll('.fp-section');
+        sections.forEach(function(section) {
+          var bgImage = section.querySelector('.fp-bg-image');
+          if (bgImage) {
+            var img = new Image();
+            var bgUrl = bgImage.style.backgroundImage.match(/url\(['"]?(.*?)['"]?\)/);
+            if (bgUrl && bgUrl[1]) {
+              img.src = bgUrl[1];
+            }
+          }
+        });
+
+        // Initial states
+        sections.forEach(function(section, index) {
+          var heading = section.querySelector('.fp-heading');
+          var subheading = section.querySelector('.fp-subheading');
+          var line = section.querySelector('.fp-line');
+          var buttons = section.querySelectorAll('.fp-button');
+          var scrollIndicator = section.querySelector('.fp-scroll-indicator');
+          
+          if (index === 0) {
+            if (heading) gsap.set(heading, { opacity: 1, y: 0 });
+            if (subheading) gsap.set(subheading, { opacity: 1, y: 0 });
+            if (line) gsap.set(line, { width: getLineWidth(), opacity: 1 });
+            if (buttons.length) {
+              buttons.forEach(function(btn) {
+                gsap.set(btn, { opacity: 1, y: 0 });
+              });
+            }
+            if (scrollIndicator) gsap.set(scrollIndicator, { opacity: 0.7, y: 0 });
+          } else {
+            if (heading) gsap.set(heading, { opacity: 0, y: 60 });
+            if (subheading) gsap.set(subheading, { opacity: 0, y: 60 });
+            if (line) gsap.set(line, { width: '0px', opacity: 0 });
+            if (buttons.length) {
+              buttons.forEach(function(btn) {
+                gsap.set(btn, { opacity: 0, y: 60 });
+              });
+            }
+            if (scrollIndicator) gsap.set(scrollIndicator, { opacity: 0, y: 60 });
+          }
+        });
+
+        var fullpageInstance = new fullpage("#sam-fullpage", {
+          scrollingSpeed: 700,
+          autoScrolling: true,
+          navigation: false,
+          fixedElements: '',
+          css3: true,
+          easingcss3: 'cubic-bezier(0.645, 0.045, 0.355, 1.000)',
+          scrollBar: false,
+          fitToSection: true,
+          fitToSectionDelay: 600,
+          
+          onLeave: function (origin, destination, direction) {
+            var leavingText = origin.item.querySelector(".fp-heading");
+            var leavingSubheading = origin.item.querySelector(".fp-subheading");
+            var leavingLine = origin.item.querySelector(".fp-line");
+            var leavingButtons = origin.item.querySelectorAll(".fp-button");
+            var leavingScrollIndicator = origin.item.querySelector(".fp-scroll-indicator");
+            var enteringText = destination.item.querySelector(".fp-heading");
+            var enteringSubheading = destination.item.querySelector(".fp-subheading");
+            var enteringLine = destination.item.querySelector(".fp-line");
+            var enteringButtons = destination.item.querySelectorAll(".fp-button");
+            var enteringScrollIndicator = destination.item.querySelector(".fp-scroll-indicator");
+            var scrollTexts = wrapper.querySelectorAll(".fp-scroll-text h2");
+            var logo = wrapper.querySelector(".fp-logo");
+
+            var newTextColor = destination.item.getAttribute("data-text-color");
+
+            // Fade out leaving elements
+            if (leavingText) {
+              gsap.to(leavingText, {
+                opacity: 0,
+                y: direction === 'down' ? -40 : 40,
+                duration: 0.4,
+                ease: "power2.in",
+              });
+            }
+
+            if (leavingSubheading) {
+              gsap.to(leavingSubheading, {
+                opacity: 0,
+                y: direction === 'down' ? -30 : 30,
+                duration: 0.4,
+                ease: "power2.in",
+              });
+            }
+
+            if (leavingLine) {
+              gsap.to(leavingLine, {
+                opacity: 0,
+                duration: 0.3,
+                ease: "power2.in",
+              });
+            }
+
+            if (leavingButtons.length) {
+              leavingButtons.forEach(function(btn, i) {
+                gsap.to(btn, {
+                  opacity: 0,
+                  y: direction === 'down' ? -20 : 20,
+                  duration: 0.3,
+                  ease: "power2.in",
+                  delay: i * 0.05
+                });
+              });
+            }
+
+            if (leavingScrollIndicator) {
+              gsap.to(leavingScrollIndicator, {
+                opacity: 0,
+                y: direction === 'down' ? -20 : 20,
+                duration: 0.3,
+                ease: "power2.in",
+              });
+            }
+
+            // Fade in entering elements
+            if (enteringText) {
+              gsap.fromTo(
+                enteringText,
+                { 
+                  y: direction === 'down' ? 40 : -40, 
+                  opacity: 0 
+                },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.5,
+                  ease: "power2.out",
+                  delay: 0.2,
+                }
+              );
+            }
+
+            if (enteringSubheading) {
+              gsap.fromTo(
+                enteringSubheading,
+                { 
+                  y: direction === 'down' ? 30 : -30, 
+                  opacity: 0 
+                },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.5,
+                  ease: "power2.out",
+                  delay: 0.3,
+                }
+              );
+            }
+
+            if (enteringLine) {
+              gsap.fromTo(
+                enteringLine,
+                { 
+                  width: '0px',
+                  opacity: 0 
+                },
+                {
+                  width: getLineWidth(),
+                  opacity: 1,
+                  duration: 0.6,
+                  ease: "power2.out",
+                  delay: 0.4,
+                }
+              );
+            }
+
+            if (enteringButtons.length) {
+              enteringButtons.forEach(function(btn, i) {
+                gsap.fromTo(
+                  btn,
+                  { 
+                    y: direction === 'down' ? 20 : -20, 
+                    opacity: 0 
+                  },
+                  {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.5,
+                    ease: "power2.out",
+                    delay: 0.5 + i * 0.05,
+                  }
+                );
+              });
+            }
+
+            if (enteringScrollIndicator) {
+              gsap.fromTo(
+                enteringScrollIndicator,
+                { 
+                  y: direction === 'down' ? 20 : -20, 
+                  opacity: 0 
+                },
+                {
+                  y: 0,
+                  opacity: 0.7,
+                  duration: 0.5,
+                  ease: "power2.out",
+                  delay: 0.6,
+                }
+              );
+            }
+
+            // Update scroll text and logo color
+            if (scrollTexts.length && newTextColor) {
+              gsap.to(scrollTexts, { 
+                color: newTextColor, 
+                duration: 0.5,
+                ease: "power2.inOut"
+              });
+            }
+
+            if (logo && newTextColor) {
+              gsap.to(logo, { 
+                color: newTextColor, 
+                duration: 0.5,
+                ease: "power2.inOut"
+              });
+            }
+          },
+        });
+
+        var resizeTimer;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function() {
+            if (fullpageInstance) {
+              fullpageInstance.reBuild();
+            }
+            
+            var currentSection = wrapper.querySelector('.fp-section.active');
+            if (currentSection) {
+              var currentLine = currentSection.querySelector('.fp-line');
+              if (currentLine) {
+                gsap.set(currentLine, { width: getLineWidth() });
+              }
+            }
+          }, 250);
+        });
+
+        // Prevent scroll on touch devices but allow button interactions
+        document.addEventListener('touchmove', function(e) {
+          if (wrapper.contains(e.target) && !e.target.closest('.fp-button')) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFullpage);
+      } else {
+        initFullpage();
+      }
+    })();
+  </script>
+</body>
+</html>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Empathy -->
+      <div class="fp-section" data-text-color="#BFB6A2" style="background: #191E15;">
+        <div class="fp-content">
+          <h1 class="fp-heading">I get it—you've never booked a filmmaker before and you refuse to end up with stiff posing, awkward audio, or cheesy edits.</h1>
+          <p class="fp-subheading">You want to be fully present, not performing for a camera or wondering if the person filming actually understands your vision.</p>
+          <div class="fp-line"></div>
+          <div class="fp-buttons">
+            <a href="#contact" class="fp-button fp-button-primary">Talk through your day</a>
+            <a href="#portfolio" class="fp-button fp-button-secondary">See real weddings</a>
+          </div>
+          <div class="fp-scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Authority -->
+      <div class="fp-section" data-text-color="#BFB6A2">
+        <div class="fp-bg-image" style="background-image: url('https://static1.squarespace.com/static/61bfc971a6a46264a651d7ce/t/69190d97f14aad394b7a442f/1763249559922/darcy_shoot_or_hybrid_co-66.jpg');"></div>
+        <div class="fp-content">
+          <h1 class="fp-heading">We quietly film the real moments and guide you with a simple plan, so you can relax and just be together.</h1>
+          <p class="fp-subheading">From timeline help to mic'ing key moments, we handle every detail so your film feels intentional, effortless, and deeply you.</p>
+          <div class="fp-line"></div>
+          <div class="fp-buttons">
+            <a href="#contact" class="fp-button fp-button-primary">See if your date is open</a>
+            <a href="#contact" class="fp-button fp-button-secondary">Ask a quick question</a>
+          </div>
+          <div class="fp-scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Vision -->
+      <div class="fp-section" data-text-color="#BFB6A2" style="background: #191E15;">
+        <div class="fp-content">
+          <h1 class="fp-heading">Imagine a film that feels like being there again, not just watching it back.</h1>
+          <p class="fp-subheading">You're back in the room: hand in hand, surrounded by your people, remembering why this day mattered.</p>
+          <div class="fp-line"></div>
+          <div class="fp-buttons">
+            <a href="#contact" class="fp-button fp-button-primary">Start your film</a>
+            <a href="#portfolio" class="fp-button fp-button-secondary">Preview the experience</a>
+          </div>
+          <div class="fp-scroll-indicator">
